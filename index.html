@@ -1,0 +1,536 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevScreenshot Pro - Professional Website Screenshots</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+                                                                                                                          rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="main-container">
+
+    <!-- Main Content -->
+    <div class="content">
+      <!-- Controls Panel -->
+      <div class="controls-panel">
+        <h2 class="panel-title">
+          <i class="fas fa-sliders-h"></i>
+          Capture Settings
+        </h2>
+        
+        <!-- URL Input -->
+        <div class="form-group">
+          <label class="form-label" for="websiteUrl">
+            <i class="fas fa-globe"></i>
+            Website URL
+          </label>
+          <input type="url" id="websiteUrl" class="form-input" placeholder="https://example.com"
+                                                                                                                                  value="https://github.com">
+          <div class="error-message" id="urlError" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span></span>
+          </div>
+        </div>
+        
+        <!-- Capture Mode -->
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fas fa-crop"></i>
+            Capture Mode
+          </label>
+          <div class="capture-mode-grid">
+            <div class="mode-option selected" data-mode="viewport">
+              <i class="fas fa-tv"></i>
+              <div class="mode-info">
+                <h4>Viewport</h4>
+                <p>Captures visible area only</p>
+              </div>
+            </div>
+            <div class="mode-option" data-mode="fullpage">
+              <i class="fas fa-scroll"></i>
+              <div class="mode-info">
+                <h4>Full Page</h4>
+                <p>Captures entire scrollable page</p>
+              </div>
+            </div>
+            <div class="mode-option" data-mode="custom">
+              <i class="fas fa-crosshairs"></i>
+              <div class="mode-info">
+                <h4>Custom Elements</h4>
+                <p>Target specific sections</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Custom Selector -->
+        <div class="form-group" id="customSelectorGroup" style="display: none;">
+          <label class="form-label" for="customSelector">
+            <i class="fas fa-code"></i>
+            CSS Selectors
+          </label>
+          <textarea id="customSelector" class="selector-input form-input"
+                                                                                                                                  placeholder="header, footer, .hero-section, #about"></textarea>
+          <div class="selector-help">
+            <strong>Examples:</strong><br>
+            • <code>header</code> - Select header element<br>
+            • <code>.hero-section</code> - Select by class<br>
+            • <code>#about</code> - Select by ID<br>
+            • <code>header, footer, .hero</code> - Multiple selections
+          </div>
+          <div class="error-message" id="selectorError" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span></span>
+          </div>
+        </div>
+        
+        <!-- Ultra-wide and Large Desktops -->
+        <div class="device-option" data-device="desktop-ultrawide" data-width="3440" data-height="1440">
+          <div class="device-icon">
+            <i class="fas fa-desktop"></i>
+          </div>
+          <div class="device-info">
+            <h4>Ultrawide 34"</h4>
+            <p>3440 × 1440 • 21:9</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="desktop-8k" data-width="3840" data-height="2160">
+          <div class="device-icon">
+            <i class="fas fa-desktop"></i>
+          </div>
+          <div class="device-info">
+            <h4>Desktop 8K</h4>
+            <p>3840 × 2160 • 4K Ultra</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="desktop-4k-wide" data-width="2560" data-height="1440">
+          <div class="device-icon">
+            <i class="fas fa-desktop"></i>
+          </div>
+          <div class="device-info">
+            <h4>Desktop 2K</h4>
+            <p>2560 × 1440 • QHD</p>
+          </div>
+        </div>
+        <div class="device-option selected" data-device="desktop" data-width="1920" data-height="1080">
+          <div class="device-icon">
+            <i class="fas fa-desktop"></i>
+          </div>
+          <div class="device-info">
+            <h4>Desktop FHD</h4>
+            <p>1920 × 1080 • Full HD</p>
+          </div>
+        </div>
+        
+        <!-- Laptops and MacBooks -->
+        <div class="device-option" data-device="macbook-pro-16" data-width="1728" data-height="1117">
+          <div class="device-icon">
+            <i class="fab fa-apple"></i>
+          </div>
+          <div class="device-info">
+            <h4>MacBook Pro 16"</h4>
+            <p>1728 × 1117 • Liquid Retina</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="macbook-pro-14" data-width="1512" data-height="982">
+          <div class="device-icon">
+            <i class="fab fa-apple"></i>
+          </div>
+          <div class="device-info">
+            <h4>MacBook Pro 14"</h4>
+            <p>1512 × 982 • Liquid Retina</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="macbook-air" data-width="1440" data-height="900">
+          <div class="device-icon">
+            <i class="fab fa-apple"></i>
+          </div>
+          <div class="device-info">
+            <h4>MacBook Air</h4>
+            <p>1440 × 900 • Retina</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="laptop-gaming" data-width="1920" data-height="1080">
+          <div class="device-icon">
+            <i class="fas fa-laptop"></i>
+          </div>
+          <div class="device-info">
+            <h4>Gaming Laptop</h4>
+            <p>1920 × 1080 • 15.6"</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="laptop-standard" data-width="1366" data-height="768">
+          <div class="device-icon">
+            <i class="fas fa-laptop"></i>
+          </div>
+          <div class="device-info">
+            <h4>Laptop Standard</h4>
+            <p>1366 × 768 • 14"</p>
+          </div>
+        </div>
+        
+        <!-- Tablets -->
+        <div class="device-option" data-device="ipad-pro-13" data-width="1064" data-height="1376">
+          <div class="device-icon">
+            <i class="fab fa-apple"></i>
+          </div>
+          <div class="device-info">
+            <h4>iPad Pro 13"</h4>
+            <p>1064 × 1376 • M4</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="ipad-pro-11" data-width="834" data-height="1194">
+          <div class="device-icon">
+            <i class="fab fa-apple"></i>
+          </div>
+          <div class="device-info">
+            <h4>iPad Pro 11"</h4>
+            <p>834 × 1194 • Liquid Retina</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="ipad-air" data-width="820" data-height="1180">
+          <div class="device-icon">
+            <i class="fab fa-apple"></i>
+          </div>
+          <div class="device-info">
+            <h4>iPad Air</h4>
+            <p>820 × 1180 • 10.9"</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="tablet-landscape" data-width="1180" data-height="820">
+          <div class="device-icon">
+            <i class="fas fa-tablet-alt"></i>
+          </div>
+          <div class="device-info">
+            <h4>Tablet Landscape</h4>
+            <p>1180 × 820 • iPad Air</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="surface-pro" data-width="1368" data-height="912">
+          <div class="device-icon">
+            <i class="fab fa-windows"></i>
+          </div>
+          <div class="device-info">
+            <h4>Surface Pro</h4>
+            <p>1368 × 912 • 2-in-1</p>
+          </div>
+        </div>
+        
+        <!-- Modern Smartphones -->
+        <div class="device-option" data-device="iphone-15-pro" data-width="393" data-height="852">
+          <div class="device-icon">
+            <i class="fab fa-apple"></i>
+          </div>
+          <div class="device-info">
+            <h4>iPhone 15 Pro</h4>
+            <p>393 × 852 • Dynamic Island</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="iphone-15-plus" data-width="430" data-height="932">
+          <div class="device-icon">
+            <i class="fab fa-apple"></i>
+          </div>
+          <div class="device-info">
+            <h4>iPhone 15 Plus</h4>
+            <p>430 × 932 • 6.7"</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="samsung-s24" data-width="412" data-height="915">
+          <div class="device-icon">
+            <i class="fab fa-android"></i>
+          </div>
+          <div class="device-info">
+            <h4>Samsung S24</h4>
+            <p>412 × 915 • Dynamic AMOLED</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="samsung-s24-ultra" data-width="412" data-height="938">
+          <div class="device-icon">
+            <i class="fab fa-android"></i>
+          </div>
+          <div class="device-info">
+            <h4>Samsung S24 Ultra</h4>
+            <p>412 × 938 • 6.8" S Pen</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="pixel-8-pro" data-width="412" data-height="892">
+          <div class="device-icon">
+            <i class="fab fa-google"></i>
+          </div>
+          <div class="device-info">
+            <h4>Pixel 8 Pro</h4>
+            <p>412 × 892 • Google AI</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="mobile-large" data-width="414" data-height="896">
+          <div class="device-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <div class="device-info">
+            <h4>iPhone 14 Pro</h4>
+            <p>414 × 896 • ProMotion</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="mobile" data-width="390" data-height="844">
+          <div class="device-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <div class="device-info">
+            <h4>iPhone 14</h4>
+            <p>390 × 844 • Standard</p>
+          </div>
+        </div>
+        <div class="device-option" data-device="mobile-se" data-width="375" data-height="667">
+          <div class="device-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <div class="device-info">
+            <h4>iPhone SE</h4>
+            <p>375 × 667 • Compact</p>
+          </div>
+        </div>
+        <!-- Presentation Style -->
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fas fa-palette"></i>
+            Presentation Style
+          </label>
+          <div class="presentation-styles">
+            <div class="style-option" data-style="none">
+              <i class="fas fa-ban"></i>
+              <span>None</span>
+            </div>
+            <div class="style-option" data-style="minimal">
+              <i class="fas fa-circle"></i>
+              <span>Minimal</span>
+            </div>
+            <div class="style-option selected" data-style="shadow">
+              <i class="fas fa-square"></i>
+              <span>Shadow</span>
+            </div>
+            <div class="style-option" data-style="floating">
+              <i class="fas fa-cloud"></i>
+              <span>Floating</span>
+            </div>
+            <div class="style-option" data-style="gradient">
+              <i class="fas fa-palette"></i>
+              <span>Gradient</span>
+            </div>
+            <div class="style-option" data-style="dark">
+              <i class="fas fa-moon"></i>
+              <span>Dark</span>
+            </div>
+            <div class="style-option" data-style="glass">
+              <i class="fas fa-gem"></i>
+              <span>Glass</span>
+            </div>
+            <div class="style-option" data-style="mockup">
+              <i class="fas fa-magic"></i>
+              <span>Mockup</span>
+            </div>
+            <div class="style-option" data-style="neon">
+              <i class="fas fa-bolt"></i>
+              <span>Neon</span>
+            </div>
+            <div class="style-option" data-style="retro">
+              <i class="fas fa-gamepad"></i>
+              <span>Retro</span>
+            </div>
+            <div class="style-option" data-style="cosmic">
+              <i class="fas fa-star"></i>
+              <span>Cosmic</span>
+            </div>
+            <div class="style-option" data-style="aurora">
+              <i class="fas fa-rainbow"></i>
+              <span>Aurora</span>
+            </div>
+            <div class="style-option" data-style="paper">
+              <i class="fas fa-file-alt"></i>
+              <span>Paper</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Quality Settings -->
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fas fa-image"></i>
+            Image Quality
+          </label>
+          <div class="quality-grid">
+            <div class="quality-btn" data-quality="0.7">Good</div>
+            <div class="quality-btn" data-quality="0.85">High</div>
+            <div class="quality-btn selected" data-quality="0.95">Ultra</div>
+            <div class="quality-btn" data-quality="1.0">Max</div>
+          </div>
+        </div>
+        
+        <!-- Capture Options -->
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fas fa-cog"></i>
+            Advanced Options
+          </label>
+          <div class="capture-settings">
+            <div class="setting-row">
+              <span class="setting-label">Hide Scrollbars</span>
+              <div class="toggle active" data-setting="hideScrollbars"></div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Wait for Complete Load</span>
+              <div class="toggle active" data-setting="waitForLoad"></div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Block Ads & Popups</span>
+              <div class="toggle active" data-setting="blockAds"></div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Remove Cookie Banners</span>
+              <div class="toggle active" data-setting="removeCookies"></div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Extended Loading Time</span>
+              <div class="toggle active" data-setting="extendedLoad"></div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Enable Watermark</span>
+              <div class="toggle" data-setting="watermark"></div>
+            </div>
+          </div>
+          
+          <!-- Watermark Settings -->
+          <div class="watermark-settings" id="watermarkSettings" style="display: none;">
+            <label class="form-label">
+              <i class="fas fa-copyright"></i>
+              Watermark Text
+            </label>
+            <input type="text" id="watermarkText" class="watermark-input" placeholder="Your watermark text"
+                                                                                                                                    maxlength="50">
+            <div class="watermark-position">
+              <div class="position-btn selected" data-position="top-left">Top Left</div>
+              <div class="position-btn" data-position="top-center">Top Center</div>
+              <div class="position-btn" data-position="top-right">Top Right</div>
+              <div class="position-btn" data-position="bottom-left">Bottom Left</div>
+              <div class="position-btn" data-position="bottom-center">Bottom Center</div>
+              <div class="position-btn" data-position="bottom-right">Bottom Right</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-container" id="progressContainer">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText"></div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="captureBtn">
+            <i class="fas fa-magic"></i>
+            Capture Screenshots
+          </button>
+          <button class="btn btn-secondary" id="previewBtn">
+            <i class="fas fa-eye"></i>
+            Preview Website
+          </button>
+        </div>
+      </div>
+      
+      <!-- Preview Area -->
+      <div class="preview-area">
+        <div class="loading-overlay" id="loadingOverlay">
+          <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Creating professional screenshots...</p>
+            <div class="loading-steps" id="loadingSteps">
+              Initializing capture process...
+            </div>
+          </div>
+        </div>
+        
+        <div class="preview-header">
+          <h2 class="preview-title">
+            <i class="fas fa-images"></i>
+            Professional Screenshots
+          </h2>
+          <div class="preview-actions">
+            <button class="preview-btn detect" id="detectBtn">
+              <i class="fas fa-search"></i>
+              Smart Detect
+            </button>
+            <button class="preview-btn clear" id="clearBtn">
+              <i class="fas fa-trash-alt"></i>
+              Clear All
+            </button>
+          </div>
+        </div>
+        
+        <div class="screenshot-grid" id="screenshotGrid">
+          <!-- Empty State -->
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+              <i class="fas fa-camera"></i>
+            </div>
+            <h3 class="empty-title">Ready to Create Professional Screenshots</h3>
+            <p class="empty-text">
+              Enter a website URL and choose your settings.<br>
+              Create portfolio-ready screenshots with stunning presentation styles and smart section detection.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Section Detection Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Smart Section Detection</h3>
+        <button class="modal-close" id="modalClose">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 1.5rem; color: var(--text-muted); font-weight: 500;">
+          Select the sections you want to capture with professional styling:
+        </p>
+        <div class="section-list" id="sectionList">
+          <!-- Sections will be populated here -->
+        </div>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+          <button class="btn btn-primary" id="captureSelectedBtn" style="flex: 1;">
+            <i class="fas fa-camera"></i>
+            Capture Selected
+          </button>
+          <button class="btn btn-secondary" id="selectAllBtn">
+            <i class="fas fa-check-double"></i>
+            Select All
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Status Toast -->
+  <div class="status-toast" id="statusToast">
+    <i class="fas fa-check-circle"></i>
+    <span id="statusText"></span>
+  </div>
+  
+  <!-- Hidden Canvas for Downloads -->
+  <canvas id="downloadCanvas"></canvas>
+  <script src="script.js"></script>
+</body>
+
+</html>

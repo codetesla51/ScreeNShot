@@ -1,0 +1,41 @@
+{
+  "name": "termux-screenshot-backend",
+  "version": "1.0.0",
+  "description": "Screenshot API backend optimized for Termux/Android",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node -e \"console.log('Testing Node.js:', process.version)\"",
+    "install-deps": "pkg install nodejs npm chromium python make clang",
+    "setup": "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm install"
+  },
+  "keywords": [
+    "screenshot",
+    "puppeteer",
+    "termux",
+    "android",
+    "mobile"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "puppeteer": "^21.5.2",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^7.1.5"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "termux": {
+    "required-packages": [
+      "nodejs",
+      "npm", 
+      "chromium",
+      "python",
+      "make",
+      "clang"
+    ]
+  }
+}
