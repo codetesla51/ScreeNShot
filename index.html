@@ -16,7 +16,7 @@
 
 <body>
   <div class="main-container">
-
+    
     <!-- Main Content -->
     <div class="content">
       <!-- Controls Panel -->
@@ -93,210 +93,276 @@
         </div>
         
         <!-- Ultra-wide and Large Desktops -->
-        <div class="device-option" data-device="desktop-ultrawide" data-width="3440" data-height="1440">
-          <div class="device-icon">
-            <i class="fas fa-desktop"></i>
+        <!-- Device Selection -->
+        <div class="form-group">
+          <label class="form-label">
+            <i class="fas fa-devices"></i>
+            Target Devices
+          </label>
+          
+          <!-- Desktop Categories -->
+          <div class="device-category">
+            <h4 class="category-title">
+              <i class="fas fa-desktop"></i>
+              Desktop & Monitors
+            </h4>
+            <div class="device-grid">
+              <div class="device-option" data-device="desktop-ultrawide-49" data-width="5120" data-height="1440">
+                <div class="device-icon"><i class="fas fa-desktop"></i></div>
+                <div class="device-info">
+                  <h4>Ultrawide 49"</h4>
+                  <p>5120 × 1440 • 32:9 Super Ultra-wide</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="desktop-ultrawide" data-width="3440" data-height="1440">
+                <div class="device-icon"><i class="fas fa-desktop"></i></div>
+                <div class="device-info">
+                  <h4>Ultrawide 34"</h4>
+                  <p>3440 × 1440 • 21:9</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="desktop-8k" data-width="3840" data-height="2160">
+                <div class="device-icon"><i class="fas fa-desktop"></i></div>
+                <div class="device-info">
+                  <h4>Desktop 8K</h4>
+                  <p>3840 × 2160 • 4K Ultra</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="desktop-4k" data-width="2560" data-height="1440">
+                <div class="device-icon"><i class="fas fa-desktop"></i></div>
+                <div class="device-info">
+                  <h4>Desktop 2K</h4>
+                  <p>2560 × 1440 • QHD</p>
+                </div>
+              </div>
+              <div class="device-option selected" data-device="desktop" data-width="1920" data-height="1080">
+                <div class="device-icon"><i class="fas fa-desktop"></i></div>
+                <div class="device-info">
+                  <h4>Desktop FHD</h4>
+                  <p>1920 × 1080 • Full HD</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="desktop-hd" data-width="1600" data-height="900">
+                <div class="device-icon"><i class="fas fa-desktop"></i></div>
+                <div class="device-info">
+                  <h4>Desktop HD+</h4>
+                  <p>1600 × 900 • 16:9</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="device-info">
-            <h4>Ultrawide 34"</h4>
-            <p>3440 × 1440 • 21:9</p>
+
+          <!-- Laptop Categories -->
+          <div class="device-category">
+            <h4 class="category-title">
+              <i class="fas fa-laptop"></i>
+              Laptops & MacBooks
+            </h4>
+            <div class="device-grid">
+              <div class="device-option" data-device="macbook-pro-16-m3" data-width="1728" data-height="1117">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>MacBook Pro 16" M3</h4>
+                  <p>1728 × 1117 • Liquid Retina XDR</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="macbook-pro-14-m3" data-width="1512" data-height="982">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>MacBook Pro 14" M3</h4>
+                  <p>1512 × 982 • Liquid Retina XDR</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="macbook-air-15" data-width="1470" data-height="956">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>MacBook Air 15"</h4>
+                  <p>1470 × 956 • Liquid Retina</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="macbook-air-13" data-width="1440" data-height="900">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>MacBook Air 13"</h4>
+                  <p>1440 × 900 • Retina</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="laptop-gaming-4k" data-width="3840" data-height="2160">
+                <div class="device-icon"><i class="fas fa-laptop"></i></div>
+                <div class="device-info">
+                  <h4>Gaming Laptop 4K</h4>
+                  <p>3840 × 2160 • 17.3" OLED</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="laptop-gaming" data-width="1920" data-height="1080">
+                <div class="device-icon"><i class="fas fa-laptop"></i></div>
+                <div class="device-info">
+                  <h4>Gaming Laptop FHD</h4>
+                  <p>1920 × 1080 • 144Hz</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="laptop-business" data-width="1920" data-height="1200">
+                <div class="device-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="device-info">
+                  <h4>Business Laptop</h4>
+                  <p>1920 × 1200 • 16:10</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="laptop-standard" data-width="1366" data-height="768">
+                <div class="device-icon"><i class="fas fa-laptop"></i></div>
+                <div class="device-info">
+                  <h4>Standard Laptop</h4>
+                  <p>1366 × 768 • HD</p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="device-option" data-device="desktop-8k" data-width="3840" data-height="2160">
-          <div class="device-icon">
-            <i class="fas fa-desktop"></i>
+
+          <!-- Tablet Categories -->
+          <div class="device-category">
+            <h4 class="category-title">
+              <i class="fas fa-tablet-alt"></i>
+              Tablets & 2-in-1s
+            </h4>
+            <div class="device-grid">
+              <div class="device-option" data-device="ipad-pro-13" data-width="1064" data-height="1376">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>iPad Pro 13" M4</h4>
+                  <p>1064 × 1376 • Ultra Retina XDR</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="ipad-pro-11" data-width="834" data-height="1194">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>iPad Pro 11" M4</h4>
+                  <p>834 × 1194 • Ultra Retina XDR</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="ipad-air" data-width="820" data-height="1180">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>iPad Air</h4>
+                  <p>820 × 1180 • 10.9" Liquid Retina</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="ipad-mini" data-width="744" data-height="1133">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>iPad Mini</h4>
+                  <p>744 × 1133 • 8.3" Liquid Retina</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="surface-pro-11" data-width="1440" data-height="960">
+                <div class="device-icon"><i class="fab fa-windows"></i></div>
+                <div class="device-info">
+                  <h4>Surface Pro 11</h4>
+                  <p>1440 × 960 • 13" PixelSense Flow</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="surface-pro-x" data-width="1368" data-height="912">
+                <div class="device-icon"><i class="fab fa-windows"></i></div>
+                <div class="device-info">
+                  <h4>Surface Pro X</h4>
+                  <p>1368 × 912 • 13" PixelSense</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="tablet-android" data-width="800" data-height="1280">
+                <div class="device-icon"><i class="fab fa-android"></i></div>
+                <div class="device-info">
+                  <h4>Android Tablet</h4>
+                  <p>800 × 1280 • 10.1" WUXGA</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="tablet-landscape" data-width="1180" data-height="820">
+                <div class="device-icon"><i class="fas fa-tablet-alt"></i></div>
+                <div class="device-info">
+                  <h4>Tablet Landscape</h4>
+                  <p>1180 × 820 • Rotated View</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="device-info">
-            <h4>Desktop 8K</h4>
-            <p>3840 × 2160 • 4K Ultra</p>
+
+          <!-- Mobile Categories -->
+          <div class="device-category">
+            <h4 class="category-title">
+              <i class="fas fa-mobile-alt"></i>
+              Smartphones
+            </h4>
+            <div class="device-grid">
+              <div class="device-option" data-device="iphone-16-pro-max" data-width="440" data-height="956">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>iPhone 16 Pro Max</h4>
+                  <p>440 × 956 • 6.9" Super Retina XDR</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="iphone-16-pro" data-width="402" data-height="874">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>iPhone 16 Pro</h4>
+                  <p>402 × 874 • 6.3" Super Retina XDR</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="iphone-15-pro-max" data-width="430" data-height="932">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>iPhone 15 Pro Max</h4>
+                  <p>430 × 932 • 6.7" Super Retina XDR</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="iphone-15-pro" data-width="393" data-height="852">
+                <div class="device-icon"><i class="fab fa-apple"></i></div>
+                <div class="device-info">
+                  <h4>iPhone 15 Pro</h4>
+                  <p>393 × 852 • Dynamic Island</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="samsung-s25-ultra" data-width="412" data-height="956">
+                <div class="device-icon"><i class="fab fa-android"></i></div>
+                <div class="device-info">
+                  <h4>Samsung S25 Ultra</h4>
+                  <p>412 × 956 • 6.8" Dynamic LTPO AMOLED</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="samsung-s24-ultra" data-width="412" data-height="938">
+                <div class="device-icon"><i class="fab fa-android"></i></div>
+                <div class="device-info">
+                  <h4>Samsung S24 Ultra</h4>
+                  <p>412 × 938 • 6.8" S Pen</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="pixel-9-pro" data-width="412" data-height="915">
+                <div class="device-icon"><i class="fab fa-google"></i></div>
+                <div class="device-info">
+                  <h4>Google Pixel 9 Pro</h4>
+                  <p>412 × 915 • 6.3" LTPO OLED</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="oneplus-12" data-width="412" data-height="919">
+                <div class="device-icon"><i class="fab fa-android"></i></div>
+                <div class="device-info">
+                  <h4>OnePlus 12</h4>
+                  <p>412 × 919 • 6.82" LTPO3 AMOLED</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="mobile-standard" data-width="390" data-height="844">
+                <div class="device-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div class="device-info">
+                  <h4>Standard Mobile</h4>
+                  <p>390 × 844 • 6.1"</p>
+                </div>
+              </div>
+              <div class="device-option" data-device="mobile-compact" data-width="375" data-height="667">
+                <div class="device-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div class="device-info">
+                  <h4>Compact Mobile</h4>
+                  <p>375 × 667 • 4.7"</p>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="device-option" data-device="desktop-4k-wide" data-width="2560" data-height="1440">
-          <div class="device-icon">
-            <i class="fas fa-desktop"></i>
-          </div>
-          <div class="device-info">
-            <h4>Desktop 2K</h4>
-            <p>2560 × 1440 • QHD</p>
-          </div>
-        </div>
-        <div class="device-option selected" data-device="desktop" data-width="1920" data-height="1080">
-          <div class="device-icon">
-            <i class="fas fa-desktop"></i>
-          </div>
-          <div class="device-info">
-            <h4>Desktop FHD</h4>
-            <p>1920 × 1080 • Full HD</p>
-          </div>
-        </div>
-        
-        <!-- Laptops and MacBooks -->
-        <div class="device-option" data-device="macbook-pro-16" data-width="1728" data-height="1117">
-          <div class="device-icon">
-            <i class="fab fa-apple"></i>
-          </div>
-          <div class="device-info">
-            <h4>MacBook Pro 16"</h4>
-            <p>1728 × 1117 • Liquid Retina</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="macbook-pro-14" data-width="1512" data-height="982">
-          <div class="device-icon">
-            <i class="fab fa-apple"></i>
-          </div>
-          <div class="device-info">
-            <h4>MacBook Pro 14"</h4>
-            <p>1512 × 982 • Liquid Retina</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="macbook-air" data-width="1440" data-height="900">
-          <div class="device-icon">
-            <i class="fab fa-apple"></i>
-          </div>
-          <div class="device-info">
-            <h4>MacBook Air</h4>
-            <p>1440 × 900 • Retina</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="laptop-gaming" data-width="1920" data-height="1080">
-          <div class="device-icon">
-            <i class="fas fa-laptop"></i>
-          </div>
-          <div class="device-info">
-            <h4>Gaming Laptop</h4>
-            <p>1920 × 1080 • 15.6"</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="laptop-standard" data-width="1366" data-height="768">
-          <div class="device-icon">
-            <i class="fas fa-laptop"></i>
-          </div>
-          <div class="device-info">
-            <h4>Laptop Standard</h4>
-            <p>1366 × 768 • 14"</p>
-          </div>
-        </div>
-        
-        <!-- Tablets -->
-        <div class="device-option" data-device="ipad-pro-13" data-width="1064" data-height="1376">
-          <div class="device-icon">
-            <i class="fab fa-apple"></i>
-          </div>
-          <div class="device-info">
-            <h4>iPad Pro 13"</h4>
-            <p>1064 × 1376 • M4</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="ipad-pro-11" data-width="834" data-height="1194">
-          <div class="device-icon">
-            <i class="fab fa-apple"></i>
-          </div>
-          <div class="device-info">
-            <h4>iPad Pro 11"</h4>
-            <p>834 × 1194 • Liquid Retina</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="ipad-air" data-width="820" data-height="1180">
-          <div class="device-icon">
-            <i class="fab fa-apple"></i>
-          </div>
-          <div class="device-info">
-            <h4>iPad Air</h4>
-            <p>820 × 1180 • 10.9"</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="tablet-landscape" data-width="1180" data-height="820">
-          <div class="device-icon">
-            <i class="fas fa-tablet-alt"></i>
-          </div>
-          <div class="device-info">
-            <h4>Tablet Landscape</h4>
-            <p>1180 × 820 • iPad Air</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="surface-pro" data-width="1368" data-height="912">
-          <div class="device-icon">
-            <i class="fab fa-windows"></i>
-          </div>
-          <div class="device-info">
-            <h4>Surface Pro</h4>
-            <p>1368 × 912 • 2-in-1</p>
-          </div>
-        </div>
-        
-        <!-- Modern Smartphones -->
-        <div class="device-option" data-device="iphone-15-pro" data-width="393" data-height="852">
-          <div class="device-icon">
-            <i class="fab fa-apple"></i>
-          </div>
-          <div class="device-info">
-            <h4>iPhone 15 Pro</h4>
-            <p>393 × 852 • Dynamic Island</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="iphone-15-plus" data-width="430" data-height="932">
-          <div class="device-icon">
-            <i class="fab fa-apple"></i>
-          </div>
-          <div class="device-info">
-            <h4>iPhone 15 Plus</h4>
-            <p>430 × 932 • 6.7"</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="samsung-s24" data-width="412" data-height="915">
-          <div class="device-icon">
-            <i class="fab fa-android"></i>
-          </div>
-          <div class="device-info">
-            <h4>Samsung S24</h4>
-            <p>412 × 915 • Dynamic AMOLED</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="samsung-s24-ultra" data-width="412" data-height="938">
-          <div class="device-icon">
-            <i class="fab fa-android"></i>
-          </div>
-          <div class="device-info">
-            <h4>Samsung S24 Ultra</h4>
-            <p>412 × 938 • 6.8" S Pen</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="pixel-8-pro" data-width="412" data-height="892">
-          <div class="device-icon">
-            <i class="fab fa-google"></i>
-          </div>
-          <div class="device-info">
-            <h4>Pixel 8 Pro</h4>
-            <p>412 × 892 • Google AI</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="mobile-large" data-width="414" data-height="896">
-          <div class="device-icon">
-            <i class="fas fa-mobile-alt"></i>
-          </div>
-          <div class="device-info">
-            <h4>iPhone 14 Pro</h4>
-            <p>414 × 896 • ProMotion</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="mobile" data-width="390" data-height="844">
-          <div class="device-icon">
-            <i class="fas fa-mobile-alt"></i>
-          </div>
-          <div class="device-info">
-            <h4>iPhone 14</h4>
-            <p>390 × 844 • Standard</p>
-          </div>
-        </div>
-        <div class="device-option" data-device="mobile-se" data-width="375" data-height="667">
-          <div class="device-icon">
-            <i class="fas fa-mobile-alt"></i>
-          </div>
-          <div class="device-info">
-            <h4>iPhone SE</h4>
-            <p>375 × 667 • Compact</p>
-          </div>
-        </div>
         <!-- Presentation Style -->
         <div class="form-group">
           <label class="form-label">

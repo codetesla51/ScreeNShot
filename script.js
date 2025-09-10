@@ -531,6 +531,8 @@ class DevScreenshotPro {
     this.captureScreenshots();
   }
 
+
+  // Also update the main capture function to handle errors better
   async captureScreenshots() {
     if (!this.validateUrl()) return;
     if (!this.validateCustomSelector()) return;
@@ -548,6 +550,32 @@ class DevScreenshotPro {
         document.getElementById('customSelector').value.split(',').length : 1);
       let currentStep = 0;
 
+      // Test the website first with a simple request
+      this.updateProgress(15, 'Testing website accessibility...');
+
+      try {
+        const testParams = {
+          wait_until: 'network_idle',
+          delay: 2,
+          timeout: '10'
+        };
+
+        // Use smallest device for test
+        const testDevice = document.querySelector('[data-device="mobile-compact"]');
+        const testWidth = parseInt(testDevice?.dataset.width || '375');
+        const testHeight = parseInt(testDevice?.dataset.height || '667');
+
+        await this.captureWithApiFlash(finalUrl, testWidth, testHeight, testParams);
+        this.updateProgress(20, 'Website accessible, starting capture...');
+
+      } catch (testError) {
+        if (testError.message.includes('403') || testError.message.includes('404')) {
+          throw testError; // Re-throw blocking errors
+        }
+        // Continue if it's just a timeout or other issue
+        this.updateProgress(20, 'Proceeding with capture...');
+      }
+
       if (this.captureMode === 'custom') {
         screenshots = await this.captureCustomElements(finalUrl, totalSteps, currentStep);
       } else {
@@ -561,7 +589,7 @@ class DevScreenshotPro {
         this.showStatus(`Successfully captured ${screenshots.length} professional screenshots!`, 'success');
         this.displayScreenshots(screenshots);
       } else {
-        throw new Error('No screenshots were captured. The website might be blocking automated access or the selectors might not exist.');
+        throw new Error('No screenshots were captured. Try using viewport mode or check if the website allows automated access.');
       }
 
     } catch (error) {
@@ -570,21 +598,20 @@ class DevScreenshotPro {
 
       let errorMessage = 'Failed to capture screenshots: ';
       if (error.message.includes('403')) {
-        errorMessage += 'Website is blocking automated access';
+        errorMessage += 'Website is blocking automated access. Try a different site or contact support.';
       } else if (error.message.includes('404')) {
-        errorMessage += 'Website not found';
+        errorMessage += 'Website not found. Please check the URL.';
       } else if (error.message.includes('timeout')) {
-        errorMessage += 'Website took too long to load';
+        errorMessage += 'Website took too long to load. Try viewport mode or enable extended loading.';
       } else if (error.message.includes('element not found')) {
-        errorMessage += 'Selected elements not found on the page';
+        errorMessage += 'Selected elements not found on the page. Try different selectors.';
       } else {
-        errorMessage += error.message;
+        errorMessage += error.message + ' Try switching to viewport mode.';
       }
 
       this.showStatus(errorMessage, 'error');
     }
   }
-
   async captureCustomElements(url, totalSteps, currentStep) {
     const selectorInput = document.getElementById('customSelector').value.trim();
     if (!selectorInput) {
@@ -635,55 +662,100 @@ class DevScreenshotPro {
     return screenshots;
   }
 
-  async captureStandard(url, totalSteps, currentStep) {
-    const screenshots = [];
-    const devices = Array.from(this.selectedDevices);
+async captureStandard(url, totalSteps, currentStep) {
+  const screenshots = [];
+  const devices = Array.from(this.selectedDevices);
 
-    for (const device of devices) {
-      const deviceOption = document.querySelector(`[data-device="${device}"]`);
-      const width = parseInt(deviceOption.dataset.width);
-      const height = parseInt(deviceOption.dataset.height);
+  for (const device of devices) {
+    const deviceOption = document.querySelector(`[data-device="${device}"]`);
+    const width = parseInt(deviceOption.dataset.width);
+    const height = parseInt(deviceOption.dataset.height);
 
-      try {
-        this.updateProgress(20 + (currentStep / totalSteps) * 60,
-          `Capturing ${this.getDeviceName(device)}...`);
+    try {
+      this.updateProgress(20 + (currentStep / totalSteps) * 60,
+        `Capturing ${this.getDeviceName(device)}...`);
 
-        const extraParams = {
-          wait_until: this.settings.waitForLoad ? 'page_loaded' : 'network_idle',
-          delay: this.settings.extendedLoad ?
-            (this.captureMode === 'fullpage' ? 10 : 8) :
-            (this.captureMode === 'fullpage' ? 6 : 4)
+      let extraParams = {};
+      
+      if (this.captureMode === 'fullpage') {
+        // More conservative full-page parameters
+        extraParams = {
+          full_page: 'true',
+          scroll_page: 'true',
+          wait_until: 'page_loaded',
+          delay: this.settings.extendedLoad ? 8 : 5, // Reduced from 12/8
+          lazy_load: 'true',
+          scroll_delay: '1', // Reduced from 2
+          timeout: '20' // Reduced from 30
         };
-
-        if (this.captureMode === 'fullpage') {
-          extraParams.full_page = 'true';
-          extraParams.scroll_page = 'true';
+        
+        // Only add advanced settings if extended load is enabled
+        if (this.settings.extendedLoad) {
+          extraParams.scroll_pause = '500'; // Reduced from 1000
+          extraParams.element_to_hide = '.cookie-banner,.gdpr-banner,.popup-overlay';
         }
+      } else {
+        // Viewport capture parameters
+        extraParams = {
+          wait_until: this.settings.waitForLoad ? 'page_loaded' : 'network_idle',
+          delay: this.settings.extendedLoad ? 6 : 4,
+          lazy_load: 'true'
+        };
+      }
 
-        const screenshot = await this.captureWithApiFlash(url, width, height, extraParams);
+      const screenshot = await this.captureWithApiFlash(url, width, height, extraParams);
 
-        if (screenshot) {
-          screenshots.push({
-            ...screenshot,
-            device,
-            name: `${this.getDeviceName(device)} ${this.captureMode === 'fullpage' ? '(Full Page)' : ''}`
-          });
+      if (screenshot) {
+        screenshots.push({
+          ...screenshot,
+          device,
+          name: `${this.getDeviceName(device)} ${this.captureMode === 'fullpage' ? '(Full Page)' : ''}`
+        });
+      }
+
+      currentStep++;
+
+      // Shorter delay between captures
+      if (devices.indexOf(device) < devices.length - 1) {
+        await new Promise(resolve => setTimeout(resolve, 2000)); // Reduced from 3000
+      }
+
+    } catch (error) {
+      console.error(`Failed to capture ${device}:`, error);
+      
+      // If full-page fails, try viewport as fallback
+      if (this.captureMode === 'fullpage' && !error.message.includes('403')) {
+        try {
+          this.updateProgress(20 + (currentStep / totalSteps) * 60,
+            `Retrying ${this.getDeviceName(device)} as viewport...`);
+          
+          const fallbackParams = {
+            wait_until: 'page_loaded',
+            delay: 4,
+            lazy_load: 'true'
+          };
+          
+          const fallbackShot = await this.captureWithApiFlash(url, width, height, fallbackParams);
+          
+          if (fallbackShot) {
+            screenshots.push({
+              ...fallbackShot,
+              device,
+              name: `${this.getDeviceName(device)} (Viewport Fallback)`
+            });
+            this.showStatus(`${device} captured as viewport (full-page failed)`, 'warning');
+          }
+        } catch (fallbackError) {
+          this.showStatus(`Warning: Could not capture ${device} - ${fallbackError.message}`, 'warning');
         }
-
-        currentStep++;
-
-        if (devices.indexOf(device) < devices.length - 1) {
-          await new Promise(resolve => setTimeout(resolve, 3000));
-        }
-
-      } catch (error) {
-        console.error(`Failed to capture ${device}:`, error);
-        this.showStatus(`Warning: Could not capture ${device}`, 'warning');
+      } else {
+        this.showStatus(`Warning: Could not capture ${device} - ${error.message}`, 'warning');
       }
     }
-
-    return screenshots;
   }
+
+  return screenshots;
+}
 
   async captureWithApiFlash(url, width, height, extraParams = {}) {
     const API_KEY = 'e82a6845851d472aa9dd56c3efdff146';
@@ -706,50 +778,67 @@ class DevScreenshotPro {
 
     if (this.settings.hideScrollbars) {
       customCSS += `
-                * { 
-                    scrollbar-width: none !important; 
-                    -ms-overflow-style: none !important; 
-                }
-                *::-webkit-scrollbar { 
-                    display: none !important; 
-                }
-            `;
+            * { 
+                scrollbar-width: none !important; 
+                -ms-overflow-style: none !important; 
+            }
+            *::-webkit-scrollbar { 
+                display: none !important; 
+            }
+        `;
     }
 
     if (this.settings.removeCookies) {
       customCSS += `
-                [class*="cookie"], [id*="cookie"],
-                [class*="gdpr"], [id*="gdpr"],
-                [class*="consent"], [id*="consent"],
-                [class*="banner"], [data-testid*="cookie"],
-                [class*="privacy"], [id*="privacy"],
-                [class*="notice"], [aria-label*="cookie"] {
-                    display: none !important;
-                    visibility: hidden !important;
-                }
-            `;
+            [class*="cookie"], [id*="cookie"],
+            [class*="gdpr"], [id*="gdpr"],
+            [class*="consent"], [id*="consent"],
+            [class*="banner"], [data-testid*="cookie"],
+            [class*="privacy"], [id*="privacy"],
+            [class*="notice"], [aria-label*="cookie"],
+            [class*="popup"], [id*="popup"],
+            [class*="modal"][class*="cookie"],
+            [data-cookie], [data-consent] {
+                display: none !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+            }
+        `;
     }
 
     // Enhanced animations disable for consistent screenshots
     customCSS += `
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-                transform: none !important;
-            }
-            
-            /* Ensure images are loaded */
-            img {
-                opacity: 1 !important;
-            }
-            
-            /* Remove loading indicators */
-            [class*="loading"], [class*="spinner"], [class*="loader"] {
-                display: none !important;
-            }
-        `;
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+        
+        /* Force load all images and content */
+        img, picture, video, iframe, canvas, svg {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        /* Remove loading indicators and skeletons */
+        [class*="loading"], [class*="spinner"], [class*="loader"],
+        [class*="skeleton"], [class*="placeholder"] {
+            display: none !important;
+        }
+        
+        /* Force show lazy loaded content */
+        [data-src], [loading="lazy"] {
+            opacity: 1 !important;
+        }
+        
+        /* Improve text rendering */
+        * {
+            -webkit-font-smoothing: antialiased !important;
+            -moz-osx-font-smoothing: grayscale !important;
+        }
+    `;
 
     if (this.settings.blockAds) {
       params.set('block_ads', 'true');
@@ -760,10 +849,28 @@ class DevScreenshotPro {
       params.set('css', customCSS);
     }
 
-    // Enhanced waiting parameters for full page loads
-    if (this.settings.waitForLoad) {
+    // Enhanced parameters for better full-page screenshots
+    if (this.captureMode === 'fullpage') {
+      params.set('full_page', 'true');
+      params.set('scroll_page', 'true');
+      params.set('delay', this.settings.extendedLoad ? 12 : 8); // Longer delay for full pages
       params.set('wait_until', 'page_loaded');
-      params.set('delay', extraParams.delay || 5);
+      params.set('lazy_load', 'true'); // Force lazy loading
+      params.set('scroll_delay', '2'); // Delay between scrolls
+      params.set('element_to_hide', '.cookie-banner,.gdpr-banner,.popup-overlay'); // Hide common overlays
+
+      // For complex sites with lots of dynamic content
+      if (this.settings.extendedLoad) {
+        params.set('timeout', '30'); // 30 second timeout
+        params.set('scroll_pause', '1000'); // Pause 1 second between scrolls
+      }
+    } else {
+      // Enhanced waiting parameters for viewport captures
+      if (this.settings.waitForLoad) {
+        params.set('wait_until', 'page_loaded');
+        params.set('delay', extraParams.delay || 6);
+        params.set('lazy_load', 'true');
+      }
     }
 
     const apiUrl = `${BASE_URL}?${params.toString()}`;
@@ -812,86 +919,116 @@ class DevScreenshotPro {
     });
   }
 
+  // Updated getDeviceName function
   getDeviceName(device) {
     const names = {
       // Ultra-wide and Large Desktops
+      'desktop-ultrawide-49': 'Ultrawide 49"',
       'desktop-ultrawide': 'Ultrawide 34"',
       'desktop-8k': 'Desktop 8K',
-      'desktop-4k-wide': 'Desktop 2K',
+      'desktop-4k': 'Desktop 2K',
       'desktop': 'Desktop FHD',
-      
+      'desktop-hd': 'Desktop HD+',
+
       // Laptops and MacBooks
+      'macbook-pro-16-m3': 'MacBook Pro 16" M3',
+      'macbook-pro-14-m3': 'MacBook Pro 14" M3',
+      'macbook-air-15': 'MacBook Air 15"',
+      'macbook-air-13': 'MacBook Air 13"',
+      'laptop-gaming-4k': 'Gaming Laptop 4K',
+      'laptop-gaming': 'Gaming Laptop FHD',
+      'laptop-business': 'Business Laptop',
+      'laptop-standard': 'Standard Laptop',
+
+      // Tablets
+      'ipad-pro-13': 'iPad Pro 13" M4',
+      'ipad-pro-11': 'iPad Pro 11" M4',
+      'ipad-air': 'iPad Air',
+      'ipad-mini': 'iPad Mini',
+      'surface-pro-11': 'Surface Pro 11',
+      'surface-pro-x': 'Surface Pro X',
+      'tablet-android': 'Android Tablet',
+      'tablet-landscape': 'Tablet Landscape',
+
+      // Modern Smartphones
+      'iphone-16-pro-max': 'iPhone 16 Pro Max',
+      'iphone-16-pro': 'iPhone 16 Pro',
+      'iphone-15-pro-max': 'iPhone 15 Pro Max',
+      'iphone-15-pro': 'iPhone 15 Pro',
+      'samsung-s25-ultra': 'Samsung S25 Ultra',
+      'samsung-s24-ultra': 'Samsung S24 Ultra',
+      'pixel-9-pro': 'Google Pixel 9 Pro',
+      'oneplus-12': 'OnePlus 12',
+      'mobile-standard': 'Standard Mobile',
+      'mobile-compact': 'Compact Mobile',
+
+      // Legacy device support
       'macbook-pro-16': 'MacBook Pro 16"',
       'macbook-pro-14': 'MacBook Pro 14"',
       'macbook-air': 'MacBook Air',
-      'laptop-gaming': 'Gaming Laptop',
-      'laptop-standard': 'Laptop Standard',
-      
-      // Tablets
-      'ipad-pro-13': 'iPad Pro 13"',
-      'ipad-pro-11': 'iPad Pro 11"',
-      'ipad-air': 'iPad Air',
-      'tablet-landscape': 'Tablet Landscape',
       'surface-pro': 'Surface Pro',
-      
-      // Modern Smartphones
-      'iphone-15-pro': 'iPhone 15 Pro',
-      'iphone-15-plus': 'iPhone 15 Plus',
       'samsung-s24': 'Samsung S24',
-      'samsung-s24-ultra': 'Samsung S24 Ultra',
       'pixel-8-pro': 'Pixel 8 Pro',
       'mobile-large': 'iPhone 14 Pro',
       'mobile': 'iPhone 14',
-      'mobile-se': 'iPhone SE',
-      
-      // Legacy devices
-      'desktop-4k': 'Desktop 4K',
-      'laptop': 'Laptop',
-      'macbook': 'MacBook',
-      'tablet': 'Tablet Portrait',
-      'mobile-small': 'Mobile Compact'
+      'mobile-se': 'iPhone SE'
     };
     return names[device] || device;
   }
 
+  // Updated getDeviceIcon function
   getDeviceIcon(device) {
     const icons = {
       // Desktops
+      'desktop-ultrawide-49': 'fas fa-desktop',
       'desktop-ultrawide': 'fas fa-desktop',
       'desktop-8k': 'fas fa-desktop',
-      'desktop-4k-wide': 'fas fa-desktop',
-      'desktop': 'fas fa-desktop',
       'desktop-4k': 'fas fa-desktop',
-      
+      'desktop': 'fas fa-desktop',
+      'desktop-hd': 'fas fa-desktop',
+
       // Laptops
+      'laptop-gaming-4k': 'fas fa-laptop',
       'laptop-gaming': 'fas fa-laptop',
+      'laptop-business': 'fas fa-briefcase',
       'laptop-standard': 'fas fa-laptop',
-      'laptop': 'fas fa-laptop',
-      
+
       // MacBooks
+      'macbook-pro-16-m3': 'fab fa-apple',
+      'macbook-pro-14-m3': 'fab fa-apple',
+      'macbook-air-15': 'fab fa-apple',
+      'macbook-air-13': 'fab fa-apple',
       'macbook-pro-16': 'fab fa-apple',
       'macbook-pro-14': 'fab fa-apple',
       'macbook-air': 'fab fa-apple',
-      'macbook': 'fab fa-apple',
-      
+
       // Tablets
       'ipad-pro-13': 'fab fa-apple',
       'ipad-pro-11': 'fab fa-apple',
       'ipad-air': 'fab fa-apple',
-      'tablet-landscape': 'fas fa-tablet-alt',
-      'tablet': 'fas fa-tablet-alt',
+      'ipad-mini': 'fab fa-apple',
+      'surface-pro-11': 'fab fa-windows',
+      'surface-pro-x': 'fab fa-windows',
       'surface-pro': 'fab fa-windows',
-      
+      'tablet-android': 'fab fa-android',
+      'tablet-landscape': 'fas fa-tablet-alt',
+
       // Mobile devices
+      'iphone-16-pro-max': 'fab fa-apple',
+      'iphone-16-pro': 'fab fa-apple',
+      'iphone-15-pro-max': 'fab fa-apple',
       'iphone-15-pro': 'fab fa-apple',
-      'iphone-15-plus': 'fab fa-apple',
-      'samsung-s24': 'fab fa-android',
+      'samsung-s25-ultra': 'fab fa-android',
       'samsung-s24-ultra': 'fab fa-android',
+      'samsung-s24': 'fab fa-android',
+      'pixel-9-pro': 'fab fa-google',
       'pixel-8-pro': 'fab fa-google',
+      'oneplus-12': 'fab fa-android',
+      'mobile-standard': 'fas fa-mobile-alt',
+      'mobile-compact': 'fas fa-mobile-alt',
       'mobile-large': 'fas fa-mobile-alt',
       'mobile': 'fas fa-mobile-alt',
-      'mobile-se': 'fas fa-mobile-alt',
-      'mobile-small': 'fas fa-mobile-alt'
+      'mobile-se': 'fas fa-mobile-alt'
     };
     return icons[device] || 'fas fa-desktop';
   }
@@ -1059,35 +1196,35 @@ class DevScreenshotPro {
   addWatermarkToCanvas(ctx, canvas, imgWidth, imgHeight, padding) {
     const watermarkText = document.getElementById('watermarkText').value || 'DevScreenshot Pro';
 
-    // Enhanced watermark styling
+    // Enhanced watermark styling with better typography
     ctx.save();
-    ctx.font = 'bold 16px Inter, system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    ctx.strokeStyle = 'rgba(0, 0, 0, 0.3)';
-    ctx.lineWidth = 2;
+    ctx.font = 'bold 20px Inter, system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.4)';
+    ctx.lineWidth = 1;
     ctx.textBaseline = 'middle';
 
     // Calculate position based on watermark position setting
     let x, y;
-    const margin = 25;
+    const margin = 30;
     const textMetrics = ctx.measureText(watermarkText);
     const textWidth = textMetrics.width;
-    const textHeight = 20;
+    const textHeight = 24;
 
     switch (this.watermarkPosition) {
       case 'top-left':
         x = padding + margin;
-        y = padding + margin;
+        y = padding + margin + 12;
         ctx.textAlign = 'left';
         break;
       case 'top-center':
         x = padding + imgWidth / 2;
-        y = padding + margin;
+        y = padding + margin + 12;
         ctx.textAlign = 'center';
         break;
       case 'top-right':
         x = padding + imgWidth - margin;
-        y = padding + margin;
+        y = padding + margin + 12;
         ctx.textAlign = 'right';
         break;
       case 'bottom-left':
@@ -1107,18 +1244,40 @@ class DevScreenshotPro {
         break;
     }
 
-    // Draw watermark with shadow effect
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
-    ctx.shadowBlur = 4;
-    ctx.shadowOffsetX = 1;
-    ctx.shadowOffsetY = 1;
+    // Create background for watermark
+    const bgPadding = 12;
+    const bgWidth = textWidth + (bgPadding * 2);
+    const bgHeight = textHeight + (bgPadding * 2);
 
-    ctx.strokeText(watermarkText, x, y);
+    let bgX = x;
+    if (ctx.textAlign === 'center') {
+      bgX = x - bgWidth / 2;
+    } else if (ctx.textAlign === 'right') {
+      bgX = x - bgWidth;
+    }
+
+    const bgY = y - bgHeight / 2;
+
+    // Draw watermark background
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+    ctx.fillRect(bgX, bgY, bgWidth, bgHeight);
+
+    // Add border to background
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bgX, bgY, bgWidth, bgHeight);
+
+    // Draw watermark text with enhanced shadow
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+    ctx.shadowBlur = 6;
+    ctx.shadowOffsetX = 2;
+    ctx.shadowOffsetY = 2;
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
     ctx.fillText(watermarkText, x, y);
 
     ctx.restore();
   }
-
   applyCanvasStyle(ctx, canvas, style, imgWidth, imgHeight, padding) {
     switch (style) {
       case 'none':
